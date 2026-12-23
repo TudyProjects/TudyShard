@@ -1,0 +1,172 @@
+# TudyShard Market Eşyaları (shop.yml)
+# Her eşya için slot (0-44 arası), material, amount, price (Shard), name, lore ve enchantments (ENCHANT:LEVEL) düzenlenebilir.
+
+items:
+  netherite_pickaxe_eff:
+    slot: 0
+    material: "NETHERITE_PICKAXE"
+    amount: 1
+    price: 50
+    name: "<aqua>Netherite Kazma (Servet)</aqua>"
+    lore:
+      - "<gray>Yüksek verimli maden kazması.</gray>"
+    enchantments:
+      - "EFFICIENCY:5"
+      - "UNBREAKING:3"
+      - "FORTUNE:3"
+      - "MENDING:1"
+
+  netherite_pickaxe_silk:
+    slot: 1
+    material: "NETHERITE_PICKAXE"
+    amount: 1
+    price: 50
+    name: "<aqua>Netherite Kazma (İpeksi)</aqua>"
+    lore:
+      - "<gray>İpeksi dokunuşlu kazma.</gray>"
+    enchantments:
+      - "EFFICIENCY:5"
+      - "UNBREAKING:3"
+      - "SILK_TOUCH:1"
+      - "MENDING:1"
+
+  netherite_axe:
+    slot: 2
+    material: "NETHERITE_AXE"
+    amount: 1
+    price: 45
+    name: "<aqua>Netherite Balta</aqua>"
+    lore:
+      - "<gray>Keskin ve dayanıklı balta.</gray>"
+    enchantments:
+      - "SHARPNESS:5"
+      - "EFFICIENCY:5"
+      - "UNBREAKING:3"
+      - "MENDING:1"
+
+  netherite_shovel:
+    slot: 3
+    material: "NETHERITE_SHOVEL"
+    amount: 1
+    price: 35
+    name: "<aqua>Netherite Kürek</aqua>"
+    lore:
+      - "<gray>Hızlı kazı küreği.</gray>"
+    enchantments:
+      - "EFFICIENCY:5"
+      - "UNBREAKING:3"
+      - "MENDING:1"
+
+  xp_bottle:
+    slot: 6
+    material: "EXPERIENCE_BOTTLE"
+    amount: 32
+    price: 10
+    name: "<aqua>Tecrübe İksiri (x32)</aqua>"
+    lore:
+      - "<gray>Hızlı seviye atlamak için 32 şişe XP.</gray>"
+
+  netherite_helmet:
+    slot: 7
+    material: "NETHERITE_HELMET"
+    amount: 1
+    price: 60
+    name: "<aqua>Netherite Kask</aqua>"
+    enchantments:
+      - "PROTECTION:4"
+      - "UNBREAKING:3"
+      - "RESPIRATION:3"
+      - "AQUA_AFFINITY:1"
+      - "MENDING:1"
+
+  netherite_chestplate:
+    slot: 8
+    material: "NETHERITE_CHESTPLATE"
+    amount: 1
+    price: 80
+    name: "<aqua>Netherite Göğüslük</aqua>"
+    enchantments:
+      - "PROTECTION:4"
+      - "UNBREAKING:3"
+      - "MENDING:1"
+
+  netherite_leggings:
+    slot: 9
+    material: "NETHERITE_LEGGINGS"
+    amount: 1
+    price: 75
+    name: "<aqua>Netherite Pantolon</aqua>"
+    enchantments:
+      - "PROTECTION:4"
+      - "UNBREAKING:3"
+      - "MENDING:1"
+
+  netherite_boots:
+    slot: 10
+    material: "NETHERITE_BOOTS"
+    amount: 1
+    price: 60
+    name: "<aqua>Netherite Bot</aqua>"
+    enchantments:
+      - "PROTECTION:4"
+      - "UNBREAKING:3"
+      - "FEATHER_FALLING:4"
+      - "DEPTH_STRIDER:3"
+      - "MENDING:1"
+
+  netherite_sword:
+    slot: 11
+    material: "NETHERITE_SWORD"
+    amount: 1
+    price: 70
+    name: "<aqua>Netherite Kılıç</aqua>"
+    enchantments:
+      - "SHARPNESS:5"
+      - "LOOTING:3"
+      - "SWEEPING_EDGE:3"
+      - "UNBREAKING:3"
+      - "MENDING:1"
+
+  mace:
+    slot: 16
+    material: "MACE"
+    amount: 1
+    price: 150
+    name: "<aqua>Gürz (Mace)</aqua>"
+    lore:
+      - "<gray>Yüksekten düşüşte ölümcül hasar verir.</gray>"
+    enchantments:
+      - "DENSITY:5"
+      - "UNBREAKING:3"
+      - "MENDING:1"
+
+  totem:
+    slot: 17
+    material: "TOTEM_OF_UNDYING"
+    amount: 1
+    price: 25
+    name: "<aqua>Ölümsüzlük Totemi</aqua>"
+    lore:
+      - "<gray>Seni ölümden kurtarır.</gray>"
+
+  elytra:
+    slot: 18
+    material: "ELYTRA"
+    amount: 1
+    price: 200
+    name: "<aqua>Elytra</aqua>"
+    enchantments:
+      - "UNBREAKING:3"
+      - "MENDING:1"
+
+  bow:
+    slot: 19
+    material: "BOW"
+    amount: 1
+    price: 45
+    name: "<aqua>Usta Yay</aqua>"
+    enchantments:
+      - "POWER:5"
+      - "FLAME:1"
+      - "INFINITY:1"
+      - "UNBREAKING:3"

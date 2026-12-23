@@ -1,0 +1,21 @@
+name: TudyShard
+version: '${version}'
+main: com.tudysmp.tudyshard.TudyShardPlugin
+api-version: '26.4.1'
+softdepend: [PlaceholderAPI]
+description: TudySMP Shard ekonomi birimi, saatlik ödül ve Shard Market eklentisi.
+authors:
+  - tudy314
+commands:
+  shard:
+    description: Shard miktarını gösterir veya yönetir.
+    aliases: [shards]
+    usage: /shard [oyuncu | ekle | sil | sıfırla | reload]
+  shardshop:
+    description: Shard Market menüsünü açar.
+    aliases: [shardmarket]
+    usage: /shardshop
+permissions:
+  tudyshard.admin:
+    description: Shard ekleme, silme, sıfırlama ve reload yetkisi.
+    default: op

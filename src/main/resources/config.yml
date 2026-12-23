@@ -1,0 +1,47 @@
+# TudyShard Yapılandırması (MiniMessage formatı desteklenir)
+
+storage:
+  type: sqlite
+  file: "data/tudyshard.db"
+
+playtime-reward:
+  enabled: true
+  interval-minutes: 5
+  amount: 1
+
+shop:
+  title: "<gray>Shard Market</gray>"
+  size: 54
+  info-slot: 49
+  info-material: "AMETHYST_SHARD"
+  info-name: "<aqua>Shard Market</aqua>"
+  info-lore:
+    - "<gray>Mevcut Shard: <aqua><shards> Shard</aqua></gray>"
+  filler-material: "GRAY_STAINED_GLASS_PANE"
+  price-lore-format: "<gray>Fiyat: <aqua><price> Shard</aqua></gray>"
+  click-to-buy-lore: "<green>Satın almak için tıkla</green>"
+
+sounds:
+  enabled: true
+  gui-open:
+    sound: "BLOCK_AMETHYST_BLOCK_CHIME"
+    volume: 0.8
+    pitch: 1.2
+  purchase-success:
+    sound: "ENTITY_PLAYER_LEVELUP"
+    volume: 0.7
+    pitch: 1.4
+  reward:
+    sound: "ENTITY_EXPERIENCE_ORB_PICKUP"
+    volume: 0.8
+    pitch: 1.3
+  error:
+    sound: "ENTITY_VILLAGER_NO"
+    volume: 0.8
+    pitch: 1.0
+
+# Otomatik Güncelleme (GitHub Releases)
+auto-update: false
+update-checker:
+  enabled: true
+  github-repo: "TudyProjects/TudyShard"

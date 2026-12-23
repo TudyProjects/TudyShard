@@ -1,0 +1,55 @@
+# TudyShard Mesaj Yapılandırması
+# type: CHAT | ACTIONBAR | TITLE
+
+messages:
+  only-players:
+    type: CHAT
+    text: "<gray>Bu komut sadece oyuncular tarafından kullanılabilir.</gray>"
+
+  no-permission:
+    type: CHAT
+    text: "<gray>Bu komutu kullanmak için yetkin yok.</gray>"
+
+  player-not-found:
+    type: ACTIONBAR
+    text: "<white><target></white> <gray>adlı oyuncu bulunamadı.</gray>"
+
+  invalid-amount:
+    type: CHAT
+    text: "<gray>Geçerli bir pozitif sayı girmelisin.</gray>"
+
+  shard-self:
+    type: CHAT
+    text: "<gray>Mevcut Shard miktarın:</gray> <aqua><shards></aqua>"
+
+  shard-other:
+    type: CHAT
+    text: "<white><target></white> <gray>Shard miktarı:</gray> <aqua><shards></aqua>"
+
+  admin-added:
+    type: CHAT
+    text: "<white><target></white> <gray>oyuncusuna</gray> <aqua>+<amount> Shard</aqua> <gray>eklendi. (Yeni: <white><shards></white>)</gray>"
+
+  admin-removed:
+    type: CHAT
+    text: "<white><target></white> <gray>oyuncusundan</gray> <aqua>-<amount> Shard</aqua> <gray>silindi. (Yeni: <white><shards></white>)</gray>"
+
+  admin-reset:
+    type: CHAT
+    text: "<white><target></white> <gray>oyuncusunun Shard miktarı sıfırlandı.</gray>"
+
+  playtime-reward:
+    type: CHAT
+    text: "<gray>Sunucuda oynadığın için</gray> <aqua>+<amount> shard</aqua> <gray>kazandın.</gray>"
+
+  not-enough-shards:
+    type: ACTIONBAR
+    text: "<gray>Yeterli Shard yok. Gerekli: <aqua><price> Shard</aqua></gray>"
+
+  shop-purchased:
+    type: ACTIONBAR
+    text: "<white><item></white> <gray>satın alındı. (<aqua>-<price> Shard</aqua>)</gray>"
+
+  reloaded:
+    type: CHAT
+    text: "<gray>TudyShard yapılandırması, market ve mesajlar yenilendi.</gray>"
