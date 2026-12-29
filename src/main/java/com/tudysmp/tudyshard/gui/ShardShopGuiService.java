@@ -51,7 +51,9 @@ public final class ShardShopGuiService {
             long price,
             String nameRaw,
             List<String> loreRaw,
-            Map<Enchantment, Integer> enchantments
+            Map<Enchantment, Integer> enchantments,
+            String tudyTool,
+            long durationHours
     ) {}
 
     public static final class ShopHolder implements InventoryHolder {
@@ -116,8 +118,10 @@ public final class ShardShopGuiService {
                 int slot = itemSec.getInt("slot", -1);
                 int amount = Math.max(1, itemSec.getInt("amount", 1));
                 long price = Math.max(1L, itemSec.getLong("price", 10L));
-                String name = itemSec.getString("name", "<white>" + key + "</white>");
+                String name = itemSec.getString("name", "");
                 List<String> lore = itemSec.getStringList("lore");
+                String tudyTool = itemSec.getString("tudytool", "");
+                long durationHours = Math.max(1L, itemSec.getLong("duration-hours", 24L));
 
                 Map<Enchantment, Integer> enchants = new LinkedHashMap<>();
                 for (String rawEnch : itemSec.getStringList("enchantments")) {
@@ -133,7 +137,7 @@ public final class ShardShopGuiService {
                         }
                     }
                 }
-                loaded.add(new ShopItem(key, slot, mat, amount, price, name, lore, enchants));
+                loaded.add(new ShopItem(key, slot, mat, amount, price, name, lore, enchants, tudyTool, durationHours));
             }
         }
         this.shopItems = List.copyOf(loaded);
@@ -194,7 +198,7 @@ public final class ShardShopGuiService {
     public void openConfirmDialog(Player player, ShopItem item) {
         ItemStack preview = buildRewardStack(item);
 
-        ActionButton yesBtn = ActionButton.builder(Component.text("Evet", NamedTextColor.GREEN))
+        ActionButton yesBtn = ActionButton.builder(messageService.parse(messageService.getString("dialog.yes-button", "<green>Yes</green>")))
                 .width(140)
                 .action(DialogAction.customClick((view, aud) -> {
                     if (aud instanceof Player p) {
@@ -206,7 +210,7 @@ public final class ShardShopGuiService {
                 }, ClickCallback.Options.builder().uses(1).build()))
                 .build();
 
-        ActionButton noBtn = ActionButton.builder(Component.text("Hayır", NamedTextColor.RED))
+        ActionButton noBtn = ActionButton.builder(messageService.parse(messageService.getString("dialog.no-button", "<red>No</red>")))
                 .width(140)
                 .action(DialogAction.customClick((view, aud) -> {
                     if (aud instanceof Player p) {
@@ -219,7 +223,7 @@ public final class ShardShopGuiService {
                 .build();
 
         Dialog dialog = Dialog.create(builder -> builder.empty()
-                .base(DialogBase.builder(Component.text("ꜱᴀᴛɪɴ ᴀʟᴍᴀʏɪ ᴏɴᴀʏʟᴀ", NamedTextColor.WHITE))
+                .base(DialogBase.builder(messageService.parse(messageService.getString("dialog.confirm-buy-title", "<white>ᴄᴏɴꜰɪʀᴍ ᴘᴜʀᴄʜᴀꜱᴇ</white>")))
                         .canCloseWithEscape(true)
                         .pause(false)
                         .afterAction(DialogBase.DialogAfterAction.NONE)
@@ -251,7 +255,9 @@ public final class ShardShopGuiService {
             player.getWorld().dropItemNaturally(player.getLocation(), drop);
         }
 
-        String plainName = PLAIN.serialize(messageService.parse(item.nameRaw()));
+        String plainName = (item.nameRaw() != null && !item.nameRaw().isBlank())
+                ? PLAIN.serialize(messageService.parse(item.nameRaw()))
+                : formatMaterialName(item.material());
         messageService.send(
                 player,
                 "shop-purchased",
@@ -263,12 +269,21 @@ public final class ShardShopGuiService {
     }
 
     private ItemStack buildDisplayStack(ShopItem item, String priceFormat, String buyHint) {
-        ItemStack stack = buildRewardStack(item);
+        ItemStack stack = new ItemStack(item.material(), item.amount());
         ItemMeta meta = stack.getItemMeta();
         if (meta != null) {
-            List<Component> lore = meta.hasLore() && meta.lore() != null
-                    ? new ArrayList<>(meta.lore())
-                    : new ArrayList<>();
+            if (item.nameRaw() != null && !item.nameRaw().isBlank()) {
+                meta.displayName(messageService.parse(item.nameRaw()).decoration(TextDecoration.ITALIC, false));
+            }
+            List<Component> lore = new ArrayList<>();
+            if (item.loreRaw() != null) {
+                for (String line : item.loreRaw()) {
+                    lore.add(messageService.parse(line).decoration(TextDecoration.ITALIC, false));
+                }
+            }
+            for (Map.Entry<Enchantment, Integer> entry : item.enchantments().entrySet()) {
+                meta.addEnchant(entry.getKey(), entry.getValue(), true);
+            }
             if (!lore.isEmpty()) {
                 lore.add(Component.empty());
             }
@@ -282,10 +297,18 @@ public final class ShardShopGuiService {
     }
 
     private ItemStack buildRewardStack(ShopItem item) {
+        if (item.tudyTool() != null && !item.tudyTool().isBlank()) {
+            ItemStack customTool = createTudyTool(item.tudyTool(), item.durationHours() * 3_600_000L);
+            if (customTool != null) {
+                return customTool;
+            }
+        }
         ItemStack stack = new ItemStack(item.material(), item.amount());
         ItemMeta meta = stack.getItemMeta();
         if (meta != null) {
-            meta.displayName(messageService.parse(item.nameRaw()).decoration(TextDecoration.ITALIC, false));
+            if (item.nameRaw() != null && !item.nameRaw().isBlank()) {
+                meta.displayName(messageService.parse(item.nameRaw()).decoration(TextDecoration.ITALIC, false));
+            }
             if (item.loreRaw() != null && !item.loreRaw().isEmpty()) {
                 List<Component> lore = new ArrayList<>();
                 for (String line : item.loreRaw()) {
@@ -299,6 +322,30 @@ public final class ShardShopGuiService {
             stack.setItemMeta(meta);
         }
         return stack;
+    }
+
+    private ItemStack createTudyTool(String toolKey, long durationMillis) {
+        org.bukkit.plugin.Plugin toolsPlugin = Bukkit.getPluginManager().getPlugin("TudyTools");
+        if (toolsPlugin == null || !toolsPlugin.isEnabled()) {
+            return null;
+        }
+        try {
+            java.lang.reflect.Method m = toolsPlugin.getClass().getMethod("createTool", String.class, long.class);
+            Object res = m.invoke(toolsPlugin, toolKey, durationMillis);
+            return res instanceof ItemStack is ? is : null;
+        } catch (ReflectiveOperationException ignored) {
+            return null;
+        }
+    }
+
+    private String formatMaterialName(Material mat) {
+        String[] parts = mat.name().toLowerCase(Locale.ROOT).split("_");
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < parts.length; i++) {
+            if (i > 0) sb.append(' ');
+            if (!parts[i].isEmpty()) sb.append(Character.toUpperCase(parts[i].charAt(0))).append(parts[i].substring(1));
+        }
+        return sb.toString();
     }
 
     private ItemStack createFiller(String name) {

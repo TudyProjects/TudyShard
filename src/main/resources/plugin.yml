@@ -2,7 +2,7 @@ name: TudyShard
 version: '${version}'
 main: com.tudysmp.tudyshard.TudyShardPlugin
 api-version: '26.4.1'
-softdepend: [PlaceholderAPI]
+softdepend: [PlaceholderAPI, TudyTools]
 description: TudySMP Shard ekonomi birimi, saatlik ödül ve Shard Market eklentisi.
 authors:
   - tudy314

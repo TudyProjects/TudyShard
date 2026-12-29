@@ -1,0 +1,64 @@
+# TudyShard Messages (English)
+# type: CHAT | ACTIONBAR | TITLE
+
+messages:
+  only-players:
+    type: CHAT
+    text: "<gray>This command can only be used by players.</gray>"
+
+  no-permission:
+    type: CHAT
+    text: "<gray>You do not have permission to use this command.</gray>"
+
+  player-not-found:
+    type: ACTIONBAR
+    text: "<white><target></white> <gray>was not found.</gray>"
+
+  invalid-amount:
+    type: CHAT
+    text: "<gray>Enter a valid positive number.</gray>"
+
+  shard-self:
+    type: CHAT
+    text: "<gray>Your shards:</gray> <aqua><shards></aqua>"
+
+  shard-other:
+    type: CHAT
+    text: "<white><target></white> <gray>shards:</gray> <aqua><shards></aqua>"
+
+  admin-added:
+    type: CHAT
+    text: "<gray>Added <aqua>+<amount> Shard</aqua> to <white><target></white> (New: <white><shards></white>).</gray>"
+
+  admin-removed:
+    type: CHAT
+    text: "<gray>Removed <aqua>-<amount> Shard</aqua> from <white><target></white> (New: <white><shards></white>).</gray>"
+
+  admin-reset:
+    type: CHAT
+    text: "<gray>Reset <white><target></white>'s shard balance.</gray>"
+
+  playtime-reward:
+    type: CHAT
+    text: "<gray>You earned</gray> <aqua>+<amount> shard</aqua> <gray>for playing on the server.</gray>"
+
+  kill-reward:
+    type: ACTIONBAR
+    text: "<gray>Earned <aqua>+<amount> Shard</aqua> for killing <white><victim></white>.</gray>"
+
+  not-enough-shards:
+    type: ACTIONBAR
+    text: "<gray>Not enough shards. Required: <aqua><price> Shard</aqua></gray>"
+
+  shop-purchased:
+    type: ACTIONBAR
+    text: "<gray>Purchased <white><item></white> (<aqua>-<price> Shard</aqua>).</gray>"
+
+  reloaded:
+    type: CHAT
+    text: "<gray>TudyShard configuration, shop, and messages reloaded.</gray>"
+
+dialog:
+  confirm-buy-title: "<white>ᴄᴏɴꜰɪʀᴍ ᴘᴜʀᴄʜᴀꜱᴇ</white>"
+  yes-button: "<green>Yes</green>"
+  no-button: "<red>No</red>"

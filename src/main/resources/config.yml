@@ -1,4 +1,6 @@
 # TudyShard Yapılandırması (MiniMessage formatı desteklenir)
+# Language: en (English) | tr (Türkçe)
+locale: en
 
 storage:
   type: sqlite
@@ -8,6 +10,11 @@ playtime-reward:
   enabled: true
   interval-minutes: 5
   amount: 1
+
+kill-reward:
+  enabled: true
+  amount: 1
+  per-victim-cooldown-hours: 24
 
 shop:
   title: "<gray>Shard Market</gray>"

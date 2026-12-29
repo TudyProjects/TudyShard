@@ -40,7 +40,7 @@ public final class TudyShardPlugin extends JavaPlugin {
 
         this.shopGuiService = new ShardShopGuiService(this, shardService, messageService, soundService);
 
-        getServer().getPluginManager().registerEvents(new ShardListener(shardService, shopGuiService), this);
+        getServer().getPluginManager().registerEvents(new ShardListener(this, shardService, shopGuiService, messageService, soundService), this);
 
         ShardCommandHandler handler = new ShardCommandHandler(this, shardService, shopGuiService, messageService);
         for (String cmdName : List.of("shard", "shardshop")) {

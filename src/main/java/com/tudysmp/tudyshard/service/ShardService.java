@@ -21,6 +21,7 @@ public final class ShardService {
     private final SoundService soundService;
 
     private final Map<UUID, StorageProvider.ShardAccount> accounts = new ConcurrentHashMap<>();
+    private final Map<String, Long> killCooldowns = new ConcurrentHashMap<>();
     private ScheduledTask playtimeTask;
 
     public ShardService(
@@ -37,8 +38,10 @@ public final class ShardService {
 
     public void start() {
         storageProvider.init()
-                .thenCompose(v -> storageProvider.loadAll())
-                .thenAccept(accounts::putAll);
+                .thenRun(() -> {
+                    storageProvider.loadAll().thenAccept(accounts::putAll);
+                    storageProvider.loadAllKillCooldowns().thenAccept(killCooldowns::putAll);
+                });
 
         this.playtimeTask = plugin.getServer().getAsyncScheduler().runAtFixedRate(
                 plugin,
@@ -215,6 +218,19 @@ public final class ShardService {
             storageProvider.saveAccount(updated);
         }
         return ok[0];
+    }
+
+    public boolean tryClaimKillReward(UUID killerId, String killerName, UUID victimId, long amount, long cooldownMillis) {
+        String key = killerId + ":" + victimId;
+        long now = System.currentTimeMillis();
+        Long last = killCooldowns.get(key);
+        if (last != null && (now - last) < cooldownMillis) {
+            return false;
+        }
+        killCooldowns.put(key, now);
+        storageProvider.saveKillCooldown(killerId, victimId, now);
+        addShards(killerId, killerName, amount);
+        return true;
     }
 
     public void resetShards(UUID uuid, String name) {

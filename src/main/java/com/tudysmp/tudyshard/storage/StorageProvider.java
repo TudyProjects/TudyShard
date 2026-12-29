@@ -14,5 +14,9 @@ public interface StorageProvider {
 
     CompletableFuture<Void> saveAccount(ShardAccount account);
 
+    CompletableFuture<Map<String, Long>> loadAllKillCooldowns();
+
+    CompletableFuture<Void> saveKillCooldown(UUID killerId, UUID victimId, long timestampMillis);
+
     void shutdown();
 }
